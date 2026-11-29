@@ -136,3 +136,65 @@ class Game {
   loadValues(values) {
     this.grid = values.map((row) => row.map((value) => (value ? createTile(value) : null)));
   }
+
+  getCellCoords(direction, line, k) {
+    const last = this.size - 1;
+    if (direction === 'left') return { x: k, y: line };
+    if (direction === 'right') return { x: last - k, y: line };
+    if (direction === 'up') return { x: line, y: k };
+    return { x: line, y: last - k }; // down
+  }
+ 
+  move(direction) {
+    if (this.over || DIRECTIONS.indexOf(direction) === -1) {
+      return { moved: false };
+    }
+ 
+    const before = { grid: this.toValues(), score: this.score };
+    const newGrid = this.createEmptyGrid();
+    const movements = [];
+    let gained = 0;
+    let moved = false;
+ 
+    // сбрасываем отметки прошлого хода
+    this.getTiles().forEach((item) => {
+      item.tile.merged = false;
+      item.tile.isNew = false;
+    });
+ 
+    for (let line = 0; line < this.size; line++) {
+      const cells = [];
+      for (let k = 0; k < this.size; k++) {
+        const pos = this.getCellCoords(direction, line, k);
+        cells.push(this.grid[pos.y][pos.x]);
+      }
+ 
+      const result = slideLine(cells);
+      gained += result.gained;
+ 
+      for (let k = 0; k < this.size; k++) {
+        const pos = this.getCellCoords(direction, line, k);
+        newGrid[pos.y][pos.x] = result.cells[k];
+        if (result.cells[k] !== cells[k]) {
+          moved = true;
+        }
+      }
+ 
+      result.destinations.forEach((dest) => {
+        const pos = this.getCellCoords(direction, line, dest.index);
+        movements.push({ tile: dest.tile, x: pos.x, y: pos.y });
+      });
+    }
+ 
+    // если ничего не сдвинулось то ход не засчитывается
+    if (!moved) {
+      return { moved: false };
+    }
+ 
+    this.previous = before;
+    this.grid = newGrid;
+    this.score += gained;
+    // новые плитки — только в клетки, свободные после хода
+    const spawned = this.addRandomTiles(this.randomInt(1, 2));
+    return { moved: true, gained: gained, movements: movements, spawned: spawned, over: this.over };
+  }
