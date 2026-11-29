@@ -8,6 +8,49 @@ function createTile(value) {
   return { id: lastTileId, value: value, merged: false, isNew: false };
 }
  
+function slideLine(cells) {
+  const original = cells.filter((tile) => tile !== null);
+  const mergedInto = new Map(); // старая плитка -> плитка, в которую она слилась
+  let line = original.slice();
+  let gained = 0;
+  let hasMerge = true;
+ 
+  while (hasMerge) {
+    hasMerge = false;
+    const next = [];
+    for (let i = 0; i < line.length; i++) {
+      const current = line[i];
+      const following = line[i + 1];
+      if (following && current.value === following.value) {
+        const merged = createTile(current.value * 2);
+        merged.merged = true;
+        mergedInto.set(current, merged);
+        mergedInto.set(following, merged);
+        gained += merged.value;
+        next.push(merged);
+        hasMerge = true;
+        i++; 
+      } else {
+        next.push(current);
+      }
+    }
+    line = next;
+  }
+ 
+  const destinations = original.map((tile) => {
+    let target = tile;
+    while (mergedInto.has(target)) {
+      target = mergedInto.get(target);
+    }
+    return { tile: tile, index: line.indexOf(target) };
+  });
+ 
+  const result = line.slice();
+  while (result.length < cells.length) {
+    result.push(null);
+  }
+  return { cells: result, gained: gained, destinations: destinations };
+}
  
 class Game {
   constructor(random) {
@@ -56,7 +99,6 @@ class Game {
     return cells;
   }
  
-  // Ставит count плиток (2 или 4) в случайные свободные клетки
   addRandomTiles(count) {
     const added = [];
     for (let i = 0; i < count; i++) {
