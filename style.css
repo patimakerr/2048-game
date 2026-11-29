@@ -279,3 +279,90 @@ body {
   margin-bottom: 16px;
   text-align: center;
 }
+
+/* Кнопки управления (телефоны и планшеты)*/
+.controls {
+  display: none;
+  grid-template-columns: repeat(3, 64px);
+  grid-template-rows: repeat(2, 64px);
+  grid-template-areas:
+    ". up ."
+    "left down right";
+  gap: 8px;
+  justify-content: center;
+  margin-top: 20px;
+}
+ 
+.controls__btn {
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 24px;
+  cursor: pointer;
+}
+ 
+.controls__btn:active {
+  opacity: 0.7;
+}
+ 
+.controls__btn--up { grid-area: up; }
+.controls__btn--left { grid-area: left; }
+.controls__btn--down { grid-area: down; }
+.controls__btn--right { grid-area: right; }
+ 
+.hint {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}
+ 
+/* Адаптивность*/
+ 
+/* Планшеты и сенсорные устройства */
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  .controls {
+    display: grid;
+  }
+}
+ 
+/* Телефоны */
+@media (max-width: 480px) {
+  :root {
+    --gap: 8px;
+  }
+ 
+  .app {
+    padding: 12px 10px;
+  }
+ 
+  .header__title {
+    font-size: 44px;
+  }
+ 
+  .score {
+    min-width: 62px;
+    padding: 4px 10px;
+  }
+ 
+  .score__value {
+    font-size: 18px;
+  }
+ 
+  .btn {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+ 
+  .game-over__message {
+    font-size: 24px;
+  }
+ 
+  .leaders th,
+  .leaders td {
+    padding: 6px 4px;
+    font-size: 13px;
+  }
+}
+ 
