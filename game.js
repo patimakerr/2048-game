@@ -196,5 +196,60 @@ class Game {
     this.score += gained;
     // новые плитки — только в клетки, свободные после хода
     const spawned = this.addRandomTiles(this.randomInt(1, 2));
+    this.over = !this.canMove();
     return { moved: true, gained: gained, movements: movements, spawned: spawned, over: this.over };
+  }
+
+  canMove() {
+    if (this.getEmptyCells().length > 0) {
+      return true;
+    }
+    for (let y = 0; y < this.size; y++) {
+      for (let x = 0; x < this.size; x++) {
+        const value = this.grid[y][x].value;
+        if (x + 1 < this.size && this.grid[y][x + 1].value === value) return true;
+        if (y + 1 < this.size && this.grid[y + 1][x].value === value) return true;
+      }
+    }
+    return false;
+  }
+ 
+  canUndo() {
+    return this.previous !== null && !this.over;
+  }
+ 
+  undo() {
+    if (!this.canUndo()) {
+      return false;
+    }
+    this.loadValues(this.previous.grid);
+    this.score = this.previous.score;
+    this.previous = null;
+    return true;
+  }
+ 
+  // Состояние для сохранения в localStorage
+  getState() {
+    return { grid: this.toValues(), score: this.score, over: this.over, previous: this.previous };
+  }
+ 
+  // Восстановление из сохранения. Возвращает false, если данные испорчены
+  setState(state) {
+    if (!state || !this.isValidGrid(state.grid)) {
+      return false;
+    }
+    this.loadValues(state.grid);
+    this.score = Number(state.score) || 0;
+    this.over = Boolean(state.over);
+    this.previous = null;
+    if (state.previous && this.isValidGrid(state.previous.grid)) {
+      this.previous = { grid: state.previous.grid, score: Number(state.previous.score) || 0 };
+    }
+    return this.getTiles().length > 0;
+  }
+ 
+  isValidGrid(grid) {
+    return Array.isArray(grid) && grid.length === this.size && grid.every((row) =>
+      Array.isArray(row) && row.length === this.size && row.every((v) => typeof v === 'number' && v >= 0)
+    );
   }
