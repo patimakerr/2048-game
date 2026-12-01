@@ -3,12 +3,14 @@ const view = new View(document.getElementById('board'));
  
 const scoreElement = document.getElementById('score');
 const bestElement = document.getElementById('best');
+const undoButton = document.getElementById('undo-btn');
 let recordSaved = false; 
  
 // Обновление интерфейса 
  
 function updateUI() {
   scoreElement.textContent = game.score;
+  undoButton.disabled = !game.canUndo();
 }
  
 //  Действия игрока
@@ -32,6 +34,13 @@ function restart() {
   updateUI();
 }
 
+function undo() {
+  if (!game.undo()) return;
+  view.render(game.getTiles());
+  saveState();
+  updateUI();
+}
+
 // Запуск 
  
 function init() {
@@ -50,4 +59,5 @@ function init() {
 setupKeyboard(handleMove);
 setupButtons(document.getElementById('controls'), handleMove); 
 document.getElementById('restart-btn').addEventListener('click', restart);
+undoButton.addEventListener('click', undo);
 init();
