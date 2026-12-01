@@ -11,7 +11,14 @@ function updateUI() {
 }
  
 //  Действия игрока
- 
+
+function handleMove(direction) {
+  const result = game.move(direction);
+  if (!result.moved) return;
+  view.animateMove(result.movements, game.getTiles());
+  updateUI();
+}
+
 // Запуск 
  
 function init() {
@@ -21,5 +28,6 @@ function init() {
 }
  
 // Обработчики событий 
- 
+setupKeyboard(handleMove);
+setupButtons(document.getElementById('controls'), handleMove); 
 init();
