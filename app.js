@@ -9,8 +9,12 @@ const gameOverMessage = document.getElementById('game-over-message');
 const finalScoreElement = document.getElementById('final-score');
 const saveForm = document.getElementById('save-form');
 const nameInput = document.getElementById('player-name');
+const leadersModal = document.getElementById('leaders-modal');
+const leadersBody = document.getElementById('leaders-body');
+const leadersEmpty = document.getElementById('leaders-empty');
 
 let recordSaved = false; 
+let leadersOpen = false; 
  
 // Обновление интерфейса 
  
@@ -29,7 +33,27 @@ function updateGameOver() {
     saveForm.classList.remove('hidden');
   }
 }
- 
+
+function renderLeaders() {
+  const leaders = getLeaders();
+  leadersBody.innerHTML = '';
+  leaders.forEach((record, index) => {
+    const date = new Date(record.date).toLocaleString('ru-RU');
+    const row = document.createElement('tr');
+    [index + 1, record.name, record.score, date].forEach((text) => {
+      const cell = document.createElement('td');
+      cell.textContent = text;
+      row.appendChild(cell);
+    });
+    leadersBody.appendChild(row);
+  });
+  if (leaders.length > 0) {
+    leadersEmpty.classList.add('hidden');
+  } else {
+    leadersEmpty.classList.remove('hidden');
+  }
+}
+
 function updateUI() {
   scoreElement.textContent = game.score;
   const leaders = getLeaders();
@@ -47,6 +71,7 @@ function saveState() {
 }
  
 function handleMove(direction) {
+  if (leadersOpen) return;
   const result = game.move(direction);
   if (!result.moved) return;
   view.animateMove(result.movements, game.getTiles());
@@ -78,6 +103,19 @@ function saveRecord(event) {
   updateUI();
 }
 
+function openLeaders() {
+  renderLeaders();
+  leadersOpen = true;
+  leadersModal.classList.remove('hidden');
+  updateUI();
+}
+ 
+function closeLeaders() {
+  leadersOpen = false;
+  leadersModal.classList.add('hidden');
+  updateUI();
+}
+
 // Запуск 
  
 function init() {
@@ -101,5 +139,11 @@ undoButton.addEventListener('click', undo);
 
 saveForm.addEventListener('submit', saveRecord);
 document.getElementById('over-restart-btn').addEventListener('click', restart);
+
+document.getElementById('leaders-btn').addEventListener('click', openLeaders);
+document.getElementById('leaders-close').addEventListener('click', closeLeaders);
+leadersModal.addEventListener('click', (event) => {
+  if (event.target === leadersModal) closeLeaders(); 
+});
 
 init();
