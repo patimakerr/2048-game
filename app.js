@@ -19,6 +19,12 @@ function handleMove(direction) {
   updateUI();
 }
 
+function restart() {
+  game.start();
+  view.render(game.getTiles());
+  updateUI();
+}
+
 // Запуск 
  
 function init() {
@@ -30,4 +36,5 @@ function init() {
 // Обработчики событий 
 setupKeyboard(handleMove);
 setupButtons(document.getElementById('controls'), handleMove); 
+document.getElementById('restart-btn').addEventListener('click', restart);
 init();
