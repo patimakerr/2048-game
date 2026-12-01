@@ -18,6 +18,7 @@ function setupButtons(container, onMove) {
   container.addEventListener('click', (event) => {
     const button = event.target.closest('[data-dir]');
     if (button) {
+    event.preventDefault(); 
       onMove(button.dataset.dir);
     }
   });
