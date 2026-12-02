@@ -253,3 +253,4 @@ class Game {
       Array.isArray(row) && row.length === this.size && row.every((v) => typeof v === 'number' && v >= 0)
     );
   }
+}
