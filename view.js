@@ -12,7 +12,7 @@ class View {
  
   createCells() {
     this.board.innerHTML = '';
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < SIZE * SIZE; i++) {
       const cell = document.createElement('div');
       cell.className = 'cell';
       this.board.appendChild(cell);
