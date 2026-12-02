@@ -56,13 +56,21 @@ class View {
  
   // Анимация хода
   animateMove(movements, items) {
+    if (this.lastItems) {
+      this.render(this.lastItems); 
+    }
+    this.lastItems = items;
     movements.forEach((move) => {
+
       const div = this.tiles[move.tile.id];
       if (div) {
         div.style.setProperty('--x', move.x);
         div.style.setProperty('--y', move.y);
       }
     });
-    this.timer = setTimeout(() => this.render(items), ANIMATION_MS);
+    this.timer = setTimeout(() => {
+      this.lastItems = null;
+      this.render(items);
+    }, ANIMATION_MS);
   }
 }
