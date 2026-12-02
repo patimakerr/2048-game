@@ -159,4 +159,6 @@ leadersModal.addEventListener('click', (event) => {
   if (event.target === leadersModal) closeLeaders(); 
 });
 
+setupSwipe(document.getElementById('board'), handleMove);
+
 init();

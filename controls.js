@@ -23,3 +23,25 @@ function setupButtons(container, onMove) {
     }
   });
 }
+
+// Свайпы пальцем по игровому полю
+function setupSwipe(element, onMove) {
+  let startX = 0;
+  let startY = 0;
+ 
+  element.addEventListener('touchstart', (event) => {
+    startX = event.touches[0].clientX;
+    startY = event.touches[0].clientY;
+  });
+ 
+  element.addEventListener('touchend', (event) => {
+    const dx = event.changedTouches[0].clientX - startX;
+    const dy = event.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) < 30 && Math.abs(dy) < 30) return; 
+    if (Math.abs(dx) > Math.abs(dy)) {
+      onMove(dx > 0 ? 'right' : 'left');
+    } else {
+      onMove(dy > 0 ? 'down' : 'up');
+    }
+  });
+}
