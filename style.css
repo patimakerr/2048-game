@@ -366,3 +366,6 @@ body {
   }
 }
  
+.input--error {
+  border-color: #f65e3b;
+}

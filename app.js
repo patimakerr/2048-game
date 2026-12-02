@@ -97,7 +97,14 @@ function undo() {
 
 function saveRecord(event) {
   event.preventDefault(); 
-  addLeader(nameInput.value.trim(), game.score);
+  const name = nameInput.value.trim();
+  if (name === '') {
+    nameInput.classList.add('input--error');
+    return;
+  }
+  nameInput.classList.remove('input--error');
+  addLeader(name, game.score);
+
   recordSaved = true;
   saveState();
   updateUI();
