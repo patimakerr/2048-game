@@ -1,4 +1,3 @@
-// Отрисовка поля и плиток
 const ANIMATION_MS = 120; 
  
 class View {
@@ -28,7 +27,6 @@ class View {
     div.style.setProperty('--y', y);
   }
  
-  // Рисует поле заново 
   render(items) {
     clearTimeout(this.timer);
     const alive = {};
@@ -45,7 +43,6 @@ class View {
       this.placeTile(div, item.tile, item.x, item.y);
     });
  
-    // удаляем плитки, которых больше нет (они слились)
     for (const id in this.tiles) {
       if (!alive[id]) {
         this.tiles[id].remove();
@@ -54,7 +51,6 @@ class View {
     }
   }
  
-  // Анимация хода
   animateMove(movements, items) {
     if (this.lastItems) {
       this.render(this.lastItems); 

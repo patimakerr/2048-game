@@ -1,4 +1,3 @@
-/* Переменные */
 :root {
   --bg: #faf8ef;
   --text: #f151cb;
@@ -11,7 +10,6 @@
   --anim: 120ms;
 }
  
-/*  Сброс и основа */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -37,7 +35,6 @@ body {
   display: none !important;
 }
  
-/* Шапка */
 .header {
   display: flex;
   justify-content: space-between;
@@ -78,7 +75,6 @@ body {
   font-weight: 700;
 }
  
-/* Кнопки */
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -111,7 +107,6 @@ body {
   background: #e730bf;
 }
 
-/* Игровое поле */
 .board-wrap {
   position: relative;
 }
@@ -136,7 +131,6 @@ body {
   background: var(--cell);
 }
  
-/* Плитки */
 .tile {
   position: absolute;
   top: var(--gap);
@@ -185,7 +179,6 @@ body {
   font-size: clamp(14px, 5.5vw, 30px);
 }
 
-/* Окно окончания игры*/
 .game-over {
   position: absolute;
   inset: 0;
@@ -229,7 +222,6 @@ body {
   color: var(--text);
 }
  
-/* Модальное окно лидеров  */
 .modal {
   position: fixed;
   inset: 0;
@@ -280,7 +272,6 @@ body {
   text-align: center;
 }
 
-/* Кнопки управления (телефоны и планшеты)*/
 .controls {
   display: none;
   grid-template-columns: repeat(3, 64px);
@@ -318,16 +309,12 @@ body {
   text-align: center;
 }
  
-/* Адаптивность*/
- 
-/* Планшеты и сенсорные устройства */
 @media (max-width: 768px), (hover: none) and (pointer: coarse) {
   .controls {
     display: grid;
   }
 }
  
-/* Телефоны */
 @media (max-width: 480px) {
   :root {
     --gap: 8px;
@@ -370,7 +357,6 @@ body {
   border-color: #f65e3b;
 }
 
-/*Анимации */
 .tile {
   transition: transform var(--anim) ease-in-out;
 }

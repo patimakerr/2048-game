@@ -12,7 +12,6 @@ function getLeaders() {
   return text ? JSON.parse(text) : [];
 }
  
-// Добавляет рекорд и оставляет 10 лучших
 function addLeader(name, score) {
   const leaders = getLeaders();
   leaders.push({ name: name, score: score, date: new Date().toISOString() });

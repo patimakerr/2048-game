@@ -24,7 +24,6 @@ function setupButtons(container, onMove) {
   });
 }
 
-// Свайпы пальцем по игровому полю
 function setupSwipe(element, onMove) {
   let startX = 0;
   let startY = 0;

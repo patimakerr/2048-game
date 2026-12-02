@@ -16,8 +16,7 @@ const controlsElement = document.getElementById('controls');
 
 let recordSaved = false; 
 let leadersOpen = false; 
- 
-// Обновление интерфейса 
+
  
 function updateGameOver() {
   if (!game.over) {
@@ -69,8 +68,6 @@ function updateUI() {
   }
 }
 
- 
-//  Действия игрока
 
 function saveState() {
   saveGame({ game: game.getState(), recordSaved: recordSaved });
@@ -129,7 +126,6 @@ function closeLeaders() {
   updateUI();
 }
 
-// Запуск 
  
 function init() {
   const saved = loadGame();
@@ -143,7 +139,6 @@ function init() {
   updateUI();
 }
  
-// Обработчики событий 
 setupKeyboard(handleMove);
 setupButtons(document.getElementById('controls'), handleMove); 
 document.getElementById('restart-btn').addEventListener('click', restart);

@@ -10,7 +10,7 @@ function createTile(value) {
  
 function slideLine(cells) {
   const original = cells.filter((tile) => tile !== null);
-  const mergedInto = new Map(); // старая плитка -> плитка, в которую она слилась
+  const mergedInto = new Map(); 
   let line = original.slice();
   let gained = 0;
   let hasMerge = true;
@@ -59,7 +59,7 @@ class Game {
     this.grid = this.createEmptyGrid();
     this.score = 0;
     this.over = false;
-    this.previous = null; // состояние до последнего хода (для отмены)
+    this.previous = null; 
   }
  
   createEmptyGrid() {
@@ -74,7 +74,6 @@ class Game {
     return grid;
   }
  
-  // Новая игра: пустое поле и 1–3 случайные плитки
   start() {
     this.grid = this.createEmptyGrid();
     this.score = 0;
@@ -115,7 +114,6 @@ class Game {
     return added;
   }
  
-  // Список плиток с координатами — для отрисовки
   getTiles() {
     const tiles = [];
     for (let y = 0; y < this.size; y++) {
@@ -142,7 +140,7 @@ class Game {
     if (direction === 'left') return { x: k, y: line };
     if (direction === 'right') return { x: last - k, y: line };
     if (direction === 'up') return { x: line, y: k };
-    return { x: line, y: last - k }; // down
+    return { x: line, y: last - k }; 
   }
  
   move(direction) {
@@ -156,7 +154,6 @@ class Game {
     let gained = 0;
     let moved = false;
  
-    // сбрасываем отметки прошлого хода
     this.getTiles().forEach((item) => {
       item.tile.merged = false;
       item.tile.isNew = false;
@@ -186,7 +183,6 @@ class Game {
       });
     }
  
-    // если ничего не сдвинулось то ход не засчитывается
     if (!moved) {
       return { moved: false };
     }
@@ -228,12 +224,10 @@ class Game {
     return true;
   }
  
-  // Состояние для сохранения в localStorage
   getState() {
     return { grid: this.toValues(), score: this.score, over: this.over, previous: this.previous };
   }
  
-  // Восстановление из сохранения. Возвращает false, если данные испорчены
   setState(state) {
     if (!state || !this.isValidGrid(state.grid)) {
       return false;
