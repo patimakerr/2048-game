@@ -12,6 +12,7 @@ const nameInput = document.getElementById('player-name');
 const leadersModal = document.getElementById('leaders-modal');
 const leadersBody = document.getElementById('leaders-body');
 const leadersEmpty = document.getElementById('leaders-empty');
+const controlsElement = document.getElementById('controls');
 
 let recordSaved = false; 
 let leadersOpen = false; 
@@ -61,6 +62,11 @@ function updateUI() {
   bestElement.textContent = Math.max(best, game.score);
   undoButton.disabled = !game.canUndo();
   updateGameOver();
+  if (game.over || leadersOpen) {
+    controlsElement.classList.add('hidden');
+  } else {
+    controlsElement.classList.remove('hidden');
+  }
 }
 
  
